@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Segoe UI',sans-serif;
+    }
+
+    body{
+      background:#000000;
+      min-height:100vh;
+      padding:20px;
+      color:#f9f4d0;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:auto;
+      padding-top:30px;
+    }
+
+    .search-card{
+      background:#1a1a1a;
+      padding:30px;
+      border-radius:24px;
+      box-shadow:0 15px 40px rgba(0,0,0,.8);
+      border:1px solid #D4AF37;
+    }
+
+    .logo{
+      text-align:center;
+      font-size:70px;
+    }
+
+    .title{
+      text-align:center;
+      color:#D4AF37;
+      font-size:38px;
+      margin-top:10px;
+    }
+
+    .subtitle{
+      text-align:center;
+      color:#d6c98a;
+      margin-top:10px;
+      margin-bottom:30px;
+    }
+
+    input{
+      width:100%;
+      padding:16px;
+      margin-bottom:15px;
+      border:2px solid #333;
+      border-radius:12px;
+      font-size:15px;
+      background:#111;
+      color:#fdf7dd;
+    }
+
+    input::placeholder{
+      color:#777;
+    }
+
+    input:focus{
+      outline:none;
+      border-color:#D4AF37;
+    }
+
+    button{
+      width:100%;
+      padding:16px;
+      border:none;
+      border-radius:12px;
+      background:linear-gradient(135deg,#D4AF37,#f3d27a);
+      color:#121212;
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+    }
+
+    button:hover{
+      opacity:.95;
+    }
+
+    .loading{
+      text-align:center;
+      margin-top:20px;
+      color:#D4AF37;
+      font-weight:600;
+    }
+
+    .error{
+      margin-top:20px;
+      padding:15px;
+      background:#3b0000;
+      color:#ffb3b3;
+      border-radius:12px;
+      text-align:center;
+      font-weight:600;
+      border:1px solid #ff4d4d;
+    }
+
+    .member-card{
+      margin-top:30px;
+      background:#121212;
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:0 15px 40px rgba(0,0,0,1);
+      border:1px solid #D4AF37;
+    }
+
+    .member-header{
+      background:linear-gradient(135deg,#000000,#2b2b2b);
+      color:#fef5cf;
+      text-align:center;
+      padding:40px 20px;
+      position:relative;
+      border-bottom:1px solid #D4AF37;
+    }
+
+    .member-header::after{
+      content:'💝';
+      position:absolute;
+      right:20px;
+      top:10px;
+      font-size:60px;
+      opacity:.12;
+    }
+
+    .avatar{
+      width:90px;
+      height:90px;
+      margin:auto;
+      border-radius:50%;
+      background:#000;
+      color:#D4AF37;
+      font-size:36px;
+      font-weight:bold;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-bottom:15px;
+      border:2px solid #D4AF37;
+    }
+
+    .member-header h2{
+      margin-bottom:10px;
+      font-size:30px;
+    }
+
+    .member-id{
+      font-size:18px;
+      opacity:.95;
+      color:#f9f4d0;
+    }
+
+    .status-badge{
+      display:inline-block;
+      margin-top:15px;
+      padding:10px 22px;
+      border-radius:30px;
+      font-weight:700;
+      color:#111;
+      border:1px solid #D4AF37;
+      background:#D4AF37;
+    }
+
+    .status-active{
+      background:#00c853;
+      color:#ffffff;
+      border-color:#00e676;
+    }
+
+    .status-pending{
+      background:#f9a825;
+      color:#111;
+      border-color:#ffca28;
+    }
+
+    .status-nonactive,
+    .status-expired{
+      background:#e53935;
+      color:#ffffff;
+      border-color:#ff5252;
+    }
+
+    .details{
+      padding:30px;
+      color:#f9f4d0;
+    }
+
+    .section-title{
+      color:#D4AF37;
+      font-size:20px;
+      font-weight:700;
+      margin-bottom:15px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .section-title span.icon{
+      font-size:20px;
+    }
+
+    .info-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:15px;
+      margin-bottom:25px;
+    }
+
+    .info-box{
+      background:#1a1a1a;
+      border-radius:12px;
+      padding:16px;
+      border:1px solid #333;
+    }
+
+    .info-box small{
+      display:block;
+      color:#c1b67c;
+      margin-bottom:6px;
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.5px;
+    }
+
+    .info-box h3{
+      color:#fef8d9;
+      font-size:17px;
+      word-break:break-word;
+      font-weight:600;
+    }
+
+    .full-width-box{
+      grid-column:1 / -1;
+    }
+
+    .divider{
+      height:1px;
+      background:linear-gradient(to right,transparent,#D4AF37,transparent);
+      margin:25px 0;
+    }
+
+    .progress-section{
+      margin-top:10px;
+    }
+
+    .progress-row{
+      margin-bottom:18px;
+    }
+
+    .progress-label{
+      display:flex;
+      justify-content:space-between;
+      font-size:13px;
+      color:#d6c98a;
+      margin-bottom:4px;
+    }
+
+    .progress-bar{
+      width:100%;
+      height:10px;
+      border-radius:999px;
+      background:#1f1f1f;
+      border:1px solid #444;
+      overflow:hidden;
+    }
+
+    .progress-bar-fill{
+      height:100%;
+      background:#D4AF37;
+      width:0%;
+      transition:width .4s ease;
+    }
+
+    .badge-inline{
+      display:inline-block;
+      margin-top:6px;
+      padding:6px 14px;
+      border-radius:999px;
+      font-size:12px;
+      border:1px solid #D4AF37;
+      color:#111;
+      background:#f6e19a;
+      font-weight:600;
+    }
+
+    @media(max-width:600px){
+      .title{
+        font-size:28px;
+      }
+
+      .member-header h2{
+        font-size:24px;
+      }
+
+      .search-card{
+        padding:20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="search-card">
+
+    <div class="logo">💝</div>
+
+    <h1 class="title">Box of Hugs</h1>
+
+    <p class="subtitle">
+      Membership Verification Portal
+    </p>
+
+    <input
+      type="text"
+      id="memberId"
+      placeholder="Enter Membership ID">
+
+    <input
+      type="text"
+      id="mobile"
+      placeholder="Enter Registered WhatsApp Number">
+
+    <button onclick="searchMember()">
+      View Membership Details
+    </button>
+
+    <div id="result"></div>
+
+  </div>
+
+</div>
+
+<script>
+function searchMember(){
+  var memberId =
+    document.getElementById("memberId").value.trim();
+
+  var mobile =
+    document.getElementById("mobile").value.trim();
+
+  if(!memberId || !mobile){
+    alert("Please enter Membership ID and Mobile Number");
+    return;
+  }
+
+  document.getElementById("result").innerHTML =
+    "<div class='loading'>Loading Membership Details...</div>";
+
+  fetch(
+  "YOUR_APPS_SCRIPT_URL",
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      memberId: memberId,
+      mobile: mobile
+    })
+  }
+)
+.then(response => response.json())
+.then(data => {
+  showResult(data);
+})
+.catch(error => {
+
+  document.getElementById("result").innerHTML =
+    "<div class='error'>Server Error</div>";
+
+  console.log(error);
+});
+  fetch(
+  "YOUR_APPS_SCRIPT_URL",
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      memberId: memberId,
+      mobile: mobile
+    })
+  }
+)
+.then(response => response.json())
+.then(data => {
+  showResult(data);
+})
+.catch(error => {
+
+  document.getElementById("result").innerHTML =
+    "<div class='error'>Server Error</div>";
+
+  console.log(error);
+});
+  fetch(
+  "https://script.google.com/macros/s/AKfycbzdXMWXEicRmx3V-87wazq5OwkoJmlRU2kcPgnIuldazLtHnDsP0liPA-ngf3gsaogl/exec",
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      memberId: memberId,
+      mobile: mobile
+    })
+  }
+)
+.then(response => response.json())
+.then(data => {
+  showResult(data);
+})
+.catch(error => {
+
+  document.getElementById("result").innerHTML =
+    "<div class='error'>Server Error</div>";
+
+  console.log(error);
+});
+}
+
+function mapStatusBadge(paymentStatus, membershipStatus){
+  var status = (membershipStatus || "").toLowerCase();
+  var pay = (paymentStatus || "").toLowerCase();
+
+  var label = "🟡 PENDING VERIFICATION";
+  var cssClass = "status-badge status-pending";
+
+  if(status === "active" || (pay === "verified" && !status)){
+    label = "🟢 ACTIVE MEMBER";
+    cssClass = "status-badge status-active";
+  } else if(status === "non active" || status === "non-active"){
+    label = "🔴 NON ACTIVE";
+    cssClass = "status-badge status-nonactive";
+  } else if(status === "expired"){
+    label = "🔴 EXPIRED";
+    cssClass = "status-badge status-expired";
+  }
+
+  return { label: label, cssClass: cssClass };
+}
+
+function calcProgress(current, target){
+  if(!target || target <= 0) return 0;
+  var pct = (current / target) * 100;
+  if(pct < 0) pct = 0;
+  if(pct > 100) pct = 100;
+  return Math.round(pct);
+}
+
+function showResult(data){
+  if(!data){
+    document.getElementById("result").innerHTML =
+      "<div class='error'>❌ Invalid Membership ID or Mobile Number</div>";
+    return;
+  }
+
+  var badge = mapStatusBadge(data.paymentStatus, data.membershipStatus);
+
+  var totalSpend = Number(data.totalSpend || 0);
+
+  var membershipType = (data.membershipType || "").toLowerCase();
+  var region = (data.region || "").toLowerCase();
+
+  var voucherTarget = 0;
+  var renewalTarget = 0;
+
+  if(region === "kerala"){
+    if(membershipType.includes("gold")){
+      voucherTarget = 5000;
+      renewalTarget = 10000;
+    } else if(membershipType.includes("platinum")){
+      voucherTarget = 10000;
+      renewalTarget = 20000;
+    }
+  } else {
+    if(membershipType.includes("gold")){
+      voucherTarget = 10000;
+      renewalTarget = 10000;
+    } else if(membershipType.includes("platinum")){
+      voucherTarget = 20000;
+      renewalTarget = 20000;
+    }
+  }
+
+  var voucherProgress = calcProgress(totalSpend, voucherTarget);
+  var renewalProgress = calcProgress(totalSpend, renewalTarget);
+
+  var voucherRemaining = Math.max(voucherTarget - totalSpend, 0);
+  var renewalRemaining = Math.max(renewalTarget - totalSpend, 0);
+
+  var voucherUnlocked = voucherTarget > 0 && totalSpend >= voucherTarget;
+  var renewalEarned = renewalTarget > 0 && totalSpend >= renewalTarget;
+
+  var giftType = data.giftType || "-";
+  var giftRecipient = data.giftRecipient || "-";
+  var giftRelationship = data.giftRelationship || "-";
+  var giftOccasionDate = data.giftOccasionDate || "-";
+
+  var deliveryAddress = data.giftAddress || "-";
+  var cardAddress = data.cardAddress || "-";
+
+  var activationDate = data.activationDate || "-";
+  var expiryDate = data.expiryDate || "-";
+
+  document.getElementById("result").innerHTML = `
+    <div class="member-card">
+
+      <div class="member-header">
+        <div class="avatar">
+          ${data.name.charAt(0).toUpperCase()}
+        </div>
+
+        <h2>${data.name}</h2>
+
+        <div class="member-id">
+          Membership ID : ${data.membershipId}
+        </div>
+
+        <div class="${badge.cssClass}">
+          ${badge.label}
+        </div>
+      </div>
+
+      <div class="details">
+
+        <div class="section-title">
+          <span class="icon">💝</span> Membership Details
+        </div>
+
+        <div class="info-grid">
+          <div class="info-box">
+            <small>Member Name</small>
+            <h3>${data.name}</h3>
+          </div>
+
+          <div class="info-box">
+            <small>Membership ID</small>
+            <h3>${data.membershipId}</h3>
+          </div>
+
+          <div class="info-box">
+            <small>Membership Type</small>
+            <h3>${data.membershipType}</h3>
+          </div>
+
+          <div class="info-box">
+            <small>Mobile Number</small>
+            <h3>${data.mobile}</h3>
+          </div>
+
+          <div class="info-box">
+            <small>Activation Date</small>
+            <h3>${activationDate}</h3>
+          </div>
+
+          <div class="info-box">
+            <small>Expiry Date</small>
+            <h3>${expiryDate}</h3>
+          </div>
+
+          <div class="info-box">
+            <small>Membership Status</small>
+            <h3>${data.membershipStatus || 'Pending Activation'}</h3>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section-title">
+          <span class="icon">🎁</span> Complimentary Gift Details
+        </div>
+
+        <div class="info-grid">
+          <div class="info-box">
+            <small>Gift Type</small>
+            <h3>${giftType}</h3>
+          </div>
+
+          <div class="info-box">
+            <small>Recipient Name</small>
+            <h3>${giftRecipient}</h3>
+          </div>
+
+          <div class="info-box">
+            <small>Relationship</small>
+            <h3>${giftRelationship}</h3>
+          </div>
+
+          <div class="info-box">
+            <small>Occasion Date</small>
+            <h3>${giftOccasionDate}</h3>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section-title">
+          <span class="icon">📍</span> Complimentary Gift Delivery Address
+        </div>
+
+        <div class="info-grid">
+          <div class="info-box full-width-box">
+            <small>Full Address</small>
+            <h3>${deliveryAddress}</h3>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <span class="icon">💳</span> Membership Card Delivery Address
+        </div>
+
+        <div class="info-grid">
+          <div class="info-box full-width-box">
+            <small>Full Address</small>
+            <h3>${cardAddress}</h3>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section-title">
+          <span class="icon">🏆</span> Rewards & Renewal Tracker
+        </div>
+
+        <div class="info-grid">
+          <div class="info-box">
+            <small>Total Cumulative Spend</small>
+            <h3>₹${totalSpend.toLocaleString('en-IN')}</h3>
+          </div>
+
+          <div class="info-box">
+            <small>Voucher Progress</small>
+            <h3>
+              ${voucherTarget
+                ? `₹${Math.max(voucherRemaining,0).toLocaleString('en-IN')} more to unlock voucher`
+                : '-'}
+            </h3>
+            <div class="progress-section">
+              <div class="progress-row">
+                <div class="progress-label">
+                  <span>Progress</span>
+                  <span>${voucherProgress}%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-bar-fill" style="width:${voucherProgress}%"></div>
+                </div>
+              </div>
+              ${voucherUnlocked ? `<div class="badge-inline">🎉 Voucher Unlocked</div>` : ''}
+            </div>
+          </div>
+
+          <div class="info-box">
+            <small>Renewal Progress</small>
+            <h3>
+              ${renewalTarget
+                ? `₹${Math.max(renewalRemaining,0).toLocaleString('en-IN')} more for FREE renewal`
+                : '-'}
+            </h3>
+            <div class="progress-section">
+              <div class="progress-row">
+                <div class="progress-label">
+                  <span>Progress</span>
+                  <span>${renewalProgress}%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-bar-fill" style="width:${renewalProgress}%"></div>
+                </div>
+              </div>
+              ${renewalEarned ? `<div class="badge-inline">🎉 Complimentary Renewal Earned</div>` : ''}
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
